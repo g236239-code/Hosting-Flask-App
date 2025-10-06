@@ -1,0 +1,35 @@
+{% extends "header.html" %}
+
+{% block title %} Humanity's Best Chance {% endblock %}
+
+
+{% block content %}
+
+<div id="screen-4" class="screen container-screen">
+    <div id="earth-content" class="canvas-bg p-8 max-w-4xl w-full rounded-2xl">
+        <h2 id="earth-title" class="text-5xl font-extrabold mb-8 text-green-400"></h2>
+        
+        <div class="my-8">
+            <span class="text-9xl" role="img" aria-label="Planeta Terra">🌍</span> 
+        </div>
+
+        <div class="text-2xl font-semibold mb-6">
+            It is Earth. This planet was calculated to be most viable environment to shelter Humanity.
+        </div>
+
+        <p class="text-lg mb-8">
+            Escaping to another world is an expensive fantasy. Our real best option to protect the future of our species is to value and respect our home.
+        </p>
+
+        <p class="text-3xl font-bold text-teal-400">
+            Salvation is here, not out there.
+        </p>
+        <a href="{{url_for('start')}}">
+            <button class="w-full mt-8 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-lg text-white font-bold text-xl transition duration-300 transform hover:scale-105">
+                Finish Journey
+            </button>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

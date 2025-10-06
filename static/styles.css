@@ -1,0 +1,109 @@
+/* Estilos personalizados */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0d0a1b; /* Fundo escuro espacial */
+    color: #e0e7ff; /* Texto claro */
+    transition: background-color 0.5s;
+}
+.container-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+}
+.canvas-bg {
+    background-color: rgba(18, 18, 41, 0.8); /* Fundo da caixa de diálogo */
+    backdrop-filter: blur(10px);
+    border: 2px solid #6366f1; /* Borda roxa */
+    box-shadow: 0 4px 60px rgba(99, 102, 241, 0.4); /* Sombra suave */
+}
+.star-field {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(to bottom, #0d0a1b, #2c0e3a);
+}
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 5s infinite alternate;
+}
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+.mascot-bubble {
+    background-color: #6366f1;
+    color: white;
+    border-radius: 1.5rem 1.5rem 1.5rem 0.5rem;
+    padding: 1rem;
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.6);
+}
+/* Estilo para simular a viagem no Canvas (Tela 2) */
+#loading-canvas {
+    display: none;
+    border: none;
+    background-color: transparent;
+}
+.tab-button.active {
+    background-color: #6366f1;
+    color: white;
+}
+/* Estilos para Tooltip e Ícone */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 250px;
+    background-color: #374151; /* gray-700 */
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 10;
+    bottom: 125%; /* Acima do texto */
+    left: 50%;
+    margin-left: -125px; /* Centraliza */
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+.info-icon {
+    font-style: normal;
+    font-weight: bold;
+    font-size: 0.7rem;
+    vertical-align: top;
+    display: inline-block;
+    margin-left: 4px;
+    color: #a5b4fc; /* indigo-300 */
+    line-height: 1;
+    border: 1px solid #a5b4fc;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    text-align: center;
+}
+.result-yes {
+    color: #4ade80; /* green-400 */
+}
+.result-no {
+    color: #f87171; /* red-400 */
+}

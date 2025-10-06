@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <!-- Carrega Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}">
+    {% block script %}{% endblock %}
+</head>
+<body>
+    <!-- Fundo Estrelado -->
+    <div id="star-field" class="star-field"></div>   
+    <!-- Caixa de Alerta Customizada (substitui alert()) -->
+    <div id="custom-alert" class="fixed top-5 right-5 hidden px-4 py-2 text-white rounded-lg shadow-lg z-50 transition duration-300"></div>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

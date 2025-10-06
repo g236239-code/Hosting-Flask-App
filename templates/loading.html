@@ -1,0 +1,25 @@
+{% extends "header.html" %}
+
+{% block title %} On Our Way to the Stars {% endblock %}
+
+{% block script %}
+<meta http-equiv="refresh" content="8; url={{ url_for('solarSystem') }}">
+<script src="{{url_for('static', filename='voyage.js')}}" defer></script>
+{% endblock%}
+
+{% block content %}
+<!-- TELA 2: Viagem (Loading Screen) -->
+<div id="screen-2" class="screen container-screen">
+    <div class="p-8 max-w-3xl w-full text-center">
+        <h2 class="text-4xl font-extrabold mb-8 text-purple-400"> SPACIAL TRAVEL IN PROGRESS </h2>
+        
+        <canvas id="loading-canvas" class="rounded-xl shadow-2xl mx-auto"></canvas>
+        
+        <p id="travel-narrative" class="mascot-bubble mt-8 mx-auto max-w-xl">
+            <!-- Narrativa da viagem será injetada aqui -->
+        </p>
+        
+        <p id="travel-progress" class="text-xl font-mono mt-4 text-indigo-300">Progress: 0%</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "header.html" %}
+
+{% block title %} An Unexplored Solar System {% endblock %}
+
+{% block script %}
+<script  src="{{url_for('static', filename='evaluation.js')}}" defer></script>
+{% endblock%}
+
+
+{% block content %}
+<!-- TELA 3: Chegada ao Destino e Avaliação da IA -->
+<div id="screen-3" class="screen container-screen">
+    <div class="canvas-bg p-8 max-w-3xl w-full rounded-2xl">
+        <h2 id="destination-title" class="text-4xl font-extrabold mb-6 text-yellow-300">We arrived at the star system!</h2>
+        
+        <!-- Visualização da Estrela (Simples) -->
+        <div id="star-visualization" class="my-6">
+            <!-- Conteúdo da estrela  vai aqui -->
+        </div>
+
+        <div class="mb-4">
+            <span class="text-6xl" role="img" aria-label="Mascote IA">🤖</span> 
+        </div>
+
+        <div id="ia-mascot-message" class="mascot-bubble mx-auto max-w-xl">
+            AI: Initiating data analysis...
+        </div>
+        
+        <div id="ia-result-content" class="mt-6">
+            <!-- Resultados e botões de ação (sucesso ou falha) serão injetados aqui -->
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "header.html" %}
+
+{% block title %} Pick a Planet {% endblock %}
+
+{% block script %} <script src="{{url_for('static', filename='input.js')}}" defer></script> {% endblock %}
+
+{% block content %}
+<!-- TELA 1: Entrada de Código -->
+<div id="screen-1" class="screen container-screen">
+    <div class="canvas-bg p-8 max-w-xl w-full rounded-2xl">
+        <h1 class="text-3xl font-bold mb-6 text-indigo-400">Start the Exploration Mission</h1>
+        
+        <!-- Balão de Fala do Mascote -->
+        <div id="mascot-intro-message" class="mascot-bubble">
+            Hello, explorer! I am TESSY, the mascot responsible for guiding you in this journey in search of a new planet. Enter the code corresponding to newly acquired data so we can begin our voyage.
+        </div>
+        
+        <div class="mb-6">
+            <!-- Simulação de mascote TESSY (pode ser um emoji ou SVG) -->
+            <span class="text-6xl" role="img" aria-label="Mascote TESSY">🔭</span> 
+        </div>
+
+        <!-- Botões de Aba -->
+        <div class="flex justify-center mb-6 border-b border-indigo-700">
+            <button id="known-planet-tab" onclick="showInputTab('known-planet-tab')" class="tab-button active flex-1 p-3 rounded-t-lg font-semibold bg-indigo-600 text-white transition duration-200">
+                Sky Object
+            </button>
+            <button id="manual-data-tab" onclick="showInputTab('manual-data-tab')" class="tab-button flex-1 p-3 rounded-t-lg font-semibold bg-indigo-900 text-indigo-200 transition duration-200">
+                Manual Input (Simulation)
+            </button>
+        </div>
+
+        <!-- Conteúdo da Aba 1: Objetos Celestes (Dropdown) -->
+        <div id="known-planet-content" class="w-full" style="display: block;">
+            <label for="known-planets-select" class="block text-lg mb-3 text-left">Try selecting a known object:</label>
+            <select id="known-planets-select" onchange="displayKnownPlanetInfo(this.value)" 
+                    class="w-full p-3 mb-4 border border-indigo-500 rounded-lg text-gray-900 bg-white focus:ring-indigo-500 focus:border-indigo-500 transition duration-300">
+                <option value="">-- Select sky object --</option>
+            </select>
+            
+            <div id="known-planet-info" class="mb-6">
+                <!-- Informações e probabilidades de IA do objeto selecionado serão injetadas aqui -->
+            </div>
+            <p class="mt-4 text-sm text-gray-400">Start the exploration with real data to see a habitat suitability analysis.</p>
+        </div>
+
+        <!-- Conteúdo da Aba 2: Dados Manuais -->
+        <div id="manual-data-content" class="w-full grid grid-cols-2 gap-4" style="display: none;">
+            
+            <!-- Input 1: Distance -->
+            <div>
+                <label for="manual-distance" class="block text-sm text-left mb-1">Distance (pc):</label>
+                <input type="number" step="any" id="manual-distance" placeholder="Ex: 100" 
+                       class="w-full p-2 border border-indigo-500 rounded-lg text-gray-900 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            
+            <!-- Input 2: Radius -->
+            <div>
+                <label for="manual-radius" class="block text-sm text-left mb-1">Radius (proportion to the radius of Earth):</label>
+                <input type="number" step="any" id="manual-radius" placeholder="Ex: 1.05" 
+                       class="w-full p-2 border border-indigo-500 rounded-lg text-gray-900 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <!-- Input 3: Temperatura de Equilíbrio -->
+            <div>
+                <label for="manual-temp" class="block text-sm text-left mb-1">Equilibrium Temperature(K):</label>
+                <input type="number" step="any" id="manual-temp" placeholder="Ex: 270" 
+                       class="w-full p-2 border border-indigo-500 rounded-lg text-gray-900 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <!-- Input 4: Profundidade do Trânsito -->
+            <div>
+                <label for="manual-transit-depth" class="block text-sm text-left mb-1">Transit Depth:</label>
+                <input type="number" step="any" id="manual-transit-depth" placeholder="Ex: 0.0003" 
+                       class="w-full p-2 border border-indigo-500 rounded-lg text-gray-900 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <!-- Input 5: Fluxo de Insolação -->
+            <div class="col-span-2">
+                <label for="manual-insolation" class="block text-sm text-left mb-1">Planet Insolation (proportion to the insolation in Earth):</label>
+                <input type="number" step="any" id="manual-insolation" placeholder="Ex: 0.86" 
+                       class="w-full p-2 border border-indigo-500 rounded-lg text-gray-900 focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <p class="col-span-2 mt-2 text-sm text-gray-400">Enter data of your choice and let our Machine Learning model evaluate it</p>
+        </div>
+        <a href="{{ url_for('loading') }}">
+            <button onclick="submitCode()" class="w-full mt-8 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-lg text-white font-bold text-xl transition duration-300 transform hover:scale-105">
+                Embark on a spacial journey
+            </button>
+        </a>
+    </div>
+</div>
+{% endblock %}

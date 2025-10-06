@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+	<meta http-equiv="refresh" content="5; url={{ url_for('start') }}">
+	<title>Tutorial Video</title>
+</head>
+<body>
+	<div id="video-screen" class="screen active">
+        <div class="video-container">
+            <video id="main-video" autoplay muted>
+                <source src="sample_intro.mp4" type="video/mp4">
+                <div class="video-placeholder">
+                    <h2>Video: sample_intro.mp4</h2>
+                    <p>Playing intro video...</p>
+                    <div class="video-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+            </video>
+        </div>
+    </div>
+</body>
+</html>
